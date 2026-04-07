@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dflong.storestock.mapper.VehicleStockMapper">
+
+    <resultMap id="BaseResultMap" type="com.dflong.storeapi.api.stock.VehicleStock">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="vehicle_model_id" property="vehicleModelId" jdbcType="BIGINT"/>
+        <result column="day" property="day" jdbcType="INTEGER"/>
+        <result column="stock_num" property="stockNum" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="TINYINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="creator" property="creator" jdbcType="VARCHAR"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="updater" property="updater" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, vehicle_model_id, day, stock_num, status, create_time, creator, update_time, updater
+    </sql>
+
+    <insert id="insert" parameterType="com.dflong.storeapi.api.stock.VehicleStock" useGeneratedKeys="true" keyProperty="id">
+        REPLACE INTO vehicle_stock (vehicle_model_id, day, stock_num, status)
+        VALUES (#{vehicleModelId}, #{day}, #{stockNum}, #{status})
+    </insert>
+
+    <update id="updateById" parameterType="com.dflong.storeapi.api.stock.VehicleStock">
+        UPDATE vehicle_stock
+        <set>
+            <if test="stockNum != null">
+                stock_num = #{stockNum},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="updater != null">
+                updater = #{updater},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByModelId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM vehicle_stock
+        WHERE vehicle_model_id = #{vehicleModelId}
+        AND status = 1
+    </select>
+
+    <update id="deductStock">
+        UPDATE vehicle_stock
+        SET stock_num = stock_num - #{deductNum},
+            update_time = NOW()
+        WHERE id = #{id}
+        AND stock_num >= #{deductNum}
+        AND status = 1
+    </update>
+
+    <update id="deductStockByModelAndDay">
+        UPDATE vehicle_stock
+        SET stock_num = stock_num - #{deductNum},
+            update_time = NOW()
+        WHERE vehicle_model_id = #{vehicleModelId}
+        AND stock_num = #{deductNum}
+        AND status = 1
+    </update>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM vehicle_stock
+        WHERE status = 1
+        ORDER BY vehicle_model_id
+    </select>
+
+</mapper>

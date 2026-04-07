@@ -1,0 +1,194 @@
+2026-03-17 13:13:28 [com.xxl.job.core.thread.JobThread#run]-[133]-[xxl-job, JobThread-6-1773724408183] <br>----------- xxl-job job execute start -----------<br>----------- Param:
+2026-03-17 13:13:31 [com.dflong.storestock.job.TaskJobHandler#redisDeleteRetryJobHandler]-[36]-[xxl-job, JobThread-6-1773724408183] 开始执行Redis删除重试任务...
+2026-03-17 13:13:31 [com.dflong.storestock.job.TaskJobHandler#redisDeleteRetryJobHandler]-[92]-[xxl-job, JobThread-6-1773724408183] Redis删除重试任务执行失败: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+### The error may exist in com/dflong/storestock/mapper/RedisDeleteRetryMapper.java (best guess)
+### The error may involve com.dflong.storestock.mapper.RedisDeleteRetryMapper.selectPendingRecords-Inline
+### The error occurred while setting parameters
+### SQL: SELECT * FROM task_retry WHERE status IN (0, 3) AND retry_count < max_retry_count AND (next_retry_time IS NULL OR next_retry_time &lt;= NOW()) ORDER BY create_time ASC LIMIT ?
+### Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+; bad SQL grammar []; nested exception is java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+2026-03-17 13:13:31 [com.xxl.job.core.thread.JobThread#run]-[204]-[xxl-job, JobThread-6-1773724408183] <br>----------- JobThread Exception:java.lang.reflect.InvocationTargetException
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at com.xxl.job.core.handler.impl.MethodJobHandler.execute(MethodJobHandler.java:31)
+	at com.xxl.job.core.thread.JobThread.run(JobThread.java:166)
+Caused by: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+### The error may exist in com/dflong/storestock/mapper/RedisDeleteRetryMapper.java (best guess)
+### The error may involve com.dflong.storestock.mapper.RedisDeleteRetryMapper.selectPendingRecords-Inline
+### The error occurred while setting parameters
+### SQL: SELECT * FROM task_retry WHERE status IN (0, 3) AND retry_count < max_retry_count AND (next_retry_time IS NULL OR next_retry_time &lt;= NOW()) ORDER BY create_time ASC LIMIT ?
+### Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+; bad SQL grammar []; nested exception is java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:239)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:70)
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:91)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:441)
+	at com.sun.proxy.$Proxy104.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:224)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:145)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at com.sun.proxy.$Proxy114.selectPendingRecords(Unknown Source)
+	at com.dflong.storestock.job.TaskJobHandler.redisDeleteRetryJobHandler(TaskJobHandler.java:40)
+	... 6 more
+Caused by: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';= NOW()) ORDER BY create_time ASC LIMIT 100' at line 1
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:64)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:79)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:63)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:325)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:156)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:109)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:89)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:151)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:145)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:140)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:427)
+	... 14 more
+<br>----------- xxl-job job execute end(error) -----------
+2026-03-17 13:13:31 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[xxl-job, executor TriggerCallbackThread] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:13:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-17] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:14:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-17] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:14:19 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:15:13 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:16:25 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 13:16:55 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:10:39 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=xxl-job remoting error(Connection refused: connect), for url : http://127.0.0.1:2599/xxl-job-admin/api/callback, content=null]
+2026-03-17 14:11:17 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=xxl-job remoting error(Connection refused: connect), for url : http://127.0.0.1:2599/xxl-job-admin/api/callback, content=null]
+2026-03-17 14:11:56 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=xxl-job remoting error(Connection refused: connect), for url : http://127.0.0.1:2599/xxl-job-admin/api/callback, content=null]
+2026-03-17 14:12:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:13:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:13:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:14:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:14:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:15:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:15:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:16:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:16:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:17:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:17:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:18:02 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:18:32 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-21] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:18:52 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:19:35 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:20:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:20:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:21:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:21:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:22:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:22:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:23:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:23:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:24:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:24:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:25:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:25:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:26:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:26:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:27:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:27:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:28:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:28:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:29:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:29:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:30:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:30:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:31:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:31:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:32:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:32:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:33:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:33:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:34:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:34:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:35:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:35:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:36:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:36:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:37:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:37:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:38:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:38:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:39:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:39:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:40:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:40:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:41:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:41:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:42:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:42:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:43:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:43:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:44:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:44:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:45:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:45:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:46:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:46:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:47:06 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:47:36 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:48:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:48:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:49:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:49:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:50:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:50:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:51:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:51:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:52:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:52:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:53:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:53:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:54:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:54:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:55:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:55:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:56:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:56:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:57:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:57:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:58:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:58:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:59:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 14:59:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:00:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:00:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:01:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:01:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:02:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:02:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:03:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:03:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:04:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:04:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:05:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:05:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:06:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:06:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:07:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:07:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:08:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:08:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:09:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:09:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:10:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:10:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:11:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:11:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:12:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:12:37 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
+2026-03-17 15:13:07 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[Thread-19] <br>----------- xxl-job job callback fail, callbackResult:ReturnT [code=500, msg=java.lang.NullPointerException, content=null]
